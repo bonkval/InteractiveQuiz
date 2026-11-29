@@ -6,10 +6,11 @@ const appVersion=JSON.parse(readFileSync(new URL('./package.json',import.meta.ur
 
 export default defineConfig({
   plugins:[{name:'inject-app-version',transformIndexHtml(html){return html.replaceAll('__APP_VERSION__',appVersion);}}],
-  input: {
+  build: {rollupOptions: {input: {
     app: resolve(import.meta.dirname, 'index.html'),
+    revvy: resolve(import.meta.dirname, 'revvy.html'),
     privacy: resolve(import.meta.dirname, 'privacy.html'),
     terms: resolve(import.meta.dirname, 'terms.html'),
     cookies: resolve(import.meta.dirname, 'cookies.html')
-  }
+  }}}
 });

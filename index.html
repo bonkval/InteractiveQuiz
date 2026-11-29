@@ -11,13 +11,19 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 40px 20px; background: #faf8f5; color: #292724; font-family: system-ui, sans-serif; text-align: center; }
     main { width: 100%; max-width: 480px; }
+    .maintenance-image { position: relative; }
+    .secret-entry { position: absolute; left: 66%; top: 88%; width: 15%; height: 12%; border-radius: 50%; background: transparent; cursor: default; }
+    .secret-entry:focus-visible { outline: 2px solid #292724; outline-offset: 3px; }
     img { display: block; width: 100%; height: auto; border-radius: 16px; background: #eee8df; }
     p { margin: 24px 0 0; font-size: 18px; line-height: 1.5; }
   </style>
 </head>
 <body>
   <main>
-    <img src="/maintenance-lebron.jpg" alt="LeBron smiling with his hand resting on his head." width="736" height="717" fetchpriority="high">
+    <div class="maintenance-image">
+      <img src="/maintenance-lebron.jpg" alt="LeBron smiling with his hand resting on his head." width="736" height="717" fetchpriority="high">
+      <a class="secret-entry" href="revvy.html" aria-label="Open Revvy"></a>
+    </div>
     <p>The website is currently being improved.</p>
   </main>
 </body>
