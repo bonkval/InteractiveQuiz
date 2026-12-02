@@ -841,3 +841,18 @@ test('normal exam cannot undo a submitted answer from the next question',async()
     assert.equal(d.querySelector('#undo-answer').disabled,true,'exam submissions cannot be rolled back from another question');
   }finally{dom.window.close();}
 });
+
+
+test('reviewer-only app opens the library for legacy course links', async () => {
+  const dom = openApp(), {document} = dom.window;
+  try {
+    assert.equal(document.querySelector('#courses-link'), null);
+    assert.equal(document.querySelector('link[href="course.css"]'), null);
+    dom.window.location.hash = '#courses/it0204';
+    dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));
+    await new Promise(resolve => setTimeout(resolve, 30));
+    assert.equal(document.body.classList.contains('course-view'), false);
+    assert.ok(document.querySelector('[data-reviewer]'));
+    assert.equal(dom.window.RevCourses, undefined);
+  } finally { dom.window.close(); }
+});
