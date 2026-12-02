@@ -9,6 +9,7 @@ export default defineConfig({
   build: {rollupOptions: {input: {
     app: resolve(import.meta.dirname, 'index.html'),
     revvy: resolve(import.meta.dirname, 'revvy.html'),
+    maintenance: resolve(import.meta.dirname, 'maintenance.html'),
     privacy: resolve(import.meta.dirname, 'privacy.html'),
     terms: resolve(import.meta.dirname, 'terms.html'),
     cookies: resolve(import.meta.dirname, 'cookies.html')
